@@ -16,7 +16,6 @@ namespace KampusBugHunter.Forms
         public MainForm(int userId, string username)
         {
             InitializeComponent();
-            SetupLayoutAndTheme();
 
             currentUserId = userId;
             currentUsername = username;
@@ -24,52 +23,6 @@ namespace KampusBugHunter.Forms
 
             // Display logged-in user information
             lblUsername.Text = "Player: " + currentUsername;
-        }
-        private void SetupLayoutAndTheme()
-        {
-            this.Text = "BUG HUNTER: Code Rescue - Main Menu";
-            this.ClientSize = new Size(560, 400);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            this.BackColor = Color.FromArgb(241, 245, 249);
-            this.Font = new Font("Segoe UI", 10F);
-
-            lblWelcome.Text = "Welcome to BUG HUNTER: Code Rescue (CyberSoft)";
-            lblWelcome.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblWelcome.ForeColor = Color.FromArgb(15, 23, 42);
-            lblWelcome.AutoSize = false;
-            lblWelcome.Size = new Size(500, 35);
-            lblWelcome.Location = new Point(30, 55);
-            lblWelcome.TextAlign = ContentAlignment.MiddleCenter;
-
-            lblUsername.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
-            lblUsername.ForeColor = Color.FromArgb(37, 99, 235);
-            lblUsername.AutoSize = false;
-            lblUsername.Size = new Size(500, 28);
-            lblUsername.Location = new Point(30, 95);
-            lblUsername.TextAlign = ContentAlignment.MiddleCenter;
-
-            btnStartGame.Location = new Point(165, 155);
-            btnStartGame.Size = new Size(230, 42);
-            btnStartGame.BackColor = Color.FromArgb(37, 99, 235);
-            btnStartGame.ForeColor = Color.White;
-            btnStartGame.FlatStyle = FlatStyle.Flat;
-            btnStartGame.FlatAppearance.BorderSize = 0;
-
-            btnScores.Location = new Point(165, 212);
-            btnScores.Size = new Size(230, 42);
-            btnScores.BackColor = Color.FromArgb(226, 232, 240);
-            btnScores.ForeColor = Color.FromArgb(15, 23, 42);
-            btnScores.FlatStyle = FlatStyle.Flat;
-            btnScores.FlatAppearance.BorderSize = 0;
-
-            btnExit.Location = new Point(165, 269);
-            btnExit.Size = new Size(230, 42);
-            btnExit.BackColor = Color.FromArgb(185, 28, 28);
-            btnExit.ForeColor = Color.White;
-            btnExit.FlatStyle = FlatStyle.Flat;
-            btnExit.FlatAppearance.BorderSize = 0;
         }
 
         private void StartNewGame()

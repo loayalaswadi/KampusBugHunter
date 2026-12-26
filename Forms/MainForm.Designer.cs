@@ -51,7 +51,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem1, toolStripMenuItem2, helpToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 28);
+            menuStrip1.Size = new Size(560, 28);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -113,57 +113,77 @@
             // 
             // btnStartGame
             // 
-            btnStartGame.Location = new Point(515, 144);
+            btnStartGame.Location = new Point(165, 155);
             btnStartGame.Name = "btnStartGame";
-            btnStartGame.Size = new Size(162, 29);
+            btnStartGame.Size = new Size(230, 42);
             btnStartGame.TabIndex = 1;
             btnStartGame.Text = "Start New Game";
-            btnStartGame.UseVisualStyleBackColor = true;
+            btnStartGame.BackColor = Color.FromArgb(37, 99, 235);
+            btnStartGame.ForeColor = Color.White;
+            btnStartGame.FlatStyle = FlatStyle.Flat;
+            btnStartGame.FlatAppearance.BorderSize = 0;
+            btnStartGame.UseVisualStyleBackColor = false;
             btnStartGame.Click += btnStartGame_Click;
             // 
             // btnScores
             // 
-            btnScores.Location = new Point(515, 179);
+            btnScores.Location = new Point(165, 212);
             btnScores.Name = "btnScores";
-            btnScores.Size = new Size(143, 29);
+            btnScores.Size = new Size(230, 42);
             btnScores.TabIndex = 2;
             btnScores.Text = "View Scores";
-            btnScores.UseVisualStyleBackColor = true;
+            btnScores.BackColor = Color.FromArgb(226, 232, 240);
+            btnScores.ForeColor = Color.FromArgb(15, 23, 42);
+            btnScores.FlatStyle = FlatStyle.Flat;
+            btnScores.FlatAppearance.BorderSize = 0;
+            btnScores.UseVisualStyleBackColor = false;
             btnScores.Click += btnScores_Click;
             // 
             // btnExit
             // 
-            btnExit.Location = new Point(515, 226);
+            btnExit.Location = new Point(165, 269);
             btnExit.Name = "btnExit";
-            btnExit.Size = new Size(94, 29);
+            btnExit.Size = new Size(230, 42);
             btnExit.TabIndex = 3;
             btnExit.Text = "Exit";
-            btnExit.UseVisualStyleBackColor = true;
+            btnExit.BackColor = Color.FromArgb(185, 28, 28);
+            btnExit.ForeColor = Color.White;
+            btnExit.FlatStyle = FlatStyle.Flat;
+            btnExit.FlatAppearance.BorderSize = 0;
+            btnExit.UseVisualStyleBackColor = false;
             btnExit.Click += btnExit_Click;
             // 
             // lblWelcome
             // 
-            lblWelcome.AutoSize = true;
-            lblWelcome.Location = new Point(131, 198);
+            lblWelcome.AutoSize = false;
+            lblWelcome.Location = new Point(30, 55);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(354, 20);
+            lblWelcome.Size = new Size(500, 35);
             lblWelcome.TabIndex = 4;
             lblWelcome.Text = "Welcome to BUG HUNTER: Code Rescue (CyberSoft)";
+            lblWelcome.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblWelcome.ForeColor = Color.FromArgb(15, 23, 42);
+            lblWelcome.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblUsername
             // 
-            lblUsername.AutoSize = true;
-            lblUsername.Location = new Point(447, 318);
+            lblUsername.AutoSize = false;
+            lblUsername.Location = new Point(30, 95);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(50, 20);
+            lblUsername.Size = new Size(500, 28);
             lblUsername.TabIndex = 5;
-            lblUsername.Text = "label1";
+            lblUsername.Text = "Player: Username";
+            lblUsername.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
+            lblUsername.ForeColor = Color.FromArgb(37, 99, 235);
+            lblUsername.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(241, 245, 249);
+            Font = new Font("Segoe UI", 10F);
+            ClientSize = new Size(560, 400);
             Controls.Add(lblUsername);
             Controls.Add(lblWelcome);
             Controls.Add(btnExit);
@@ -172,7 +192,10 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "MainForm";
-            Text = "MainForm";
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "BUG HUNTER: Code Rescue - Main Menu";
             Load += MainForm_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

@@ -41,7 +41,6 @@ namespace KampusBugHunter.Forms
         public GameForm(int userId, string username)
         {
             InitializeComponent();
-            SetupLayoutAndTheme();
 
             currentUserId = userId;
             currentUsername = username;
@@ -51,83 +50,6 @@ namespace KampusBugHunter.Forms
             level2Pool = CreateLevel2Questions();
 
             StartNewGame();
-        }
-        private void SetupLayoutAndTheme()
-        {
-            this.Text = "BUG HUNTER - Rescue Mission";
-            this.ClientSize = new Size(760, 560);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            this.BackColor = Color.FromArgb(241, 245, 249);
-            this.Font = new Font("Segoe UI", 10F);
-
-            lblLevel.Location = new Point(25, 18);
-            lblLevel.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            lblLevel.ForeColor = Color.FromArgb(37, 99, 235);
-            lblLevel.AutoSize = true;
-
-            lblMission.Location = new Point(310, 20);
-            lblMission.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblMission.ForeColor = Color.FromArgb(15, 23, 42);
-            lblMission.AutoSize = true;
-
-            lblLives.Location = new Point(450, 20);
-            lblLives.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblLives.ForeColor = Color.FromArgb(185, 28, 28);
-            lblLives.AutoSize = true;
-
-            lblScore.Location = new Point(560, 20);
-            lblScore.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblScore.ForeColor = Color.FromArgb(21, 128, 61);
-            lblScore.AutoSize = true;
-
-            lblTimer.Location = new Point(25, 55);
-            lblTimer.AutoSize = true;
-
-            progressBarTime.Location = new Point(115, 55);
-            progressBarTime.Size = new Size(615, 22);
-
-            lblQuestion.Location = new Point(25, 95);
-            lblQuestion.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            lblQuestion.ForeColor = Color.FromArgb(15, 23, 42);
-            lblQuestion.AutoSize = false;
-            lblQuestion.Size = new Size(705, 32);
-
-            txtCode.Location = new Point(25, 132);
-            txtCode.Size = new Size(705, 195);
-            txtCode.BackColor = Color.FromArgb(15, 23, 42);
-            txtCode.ForeColor = Color.FromArgb(226, 232, 240);
-            txtCode.Font = new Font("Consolas", 11.5F);
-            txtCode.BorderStyle = BorderStyle.FixedSingle;
-
-            Button[] answerButtons = { btnAnswerA, btnAnswerB, btnAnswerC, btnAnswerD };
-            Point[] positions = { new Point(25, 345), new Point(385, 345), new Point(25, 405), new Point(385, 405) };
-
-            for (int i = 0; i < answerButtons.Length; i++)
-            {
-                answerButtons[i].Location = positions[i];
-                answerButtons[i].Size = new Size(345, 46);
-                answerButtons[i].BackColor = Color.White;
-                answerButtons[i].ForeColor = Color.FromArgb(15, 23, 42);
-                answerButtons[i].FlatStyle = FlatStyle.Flat;
-                answerButtons[i].FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-                answerButtons[i].TextAlign = ContentAlignment.MiddleLeft;
-            }
-
-            btnHint.Location = new Point(25, 480);
-            btnHint.Size = new Size(150, 40);
-            btnHint.BackColor = Color.FromArgb(217, 119, 6);
-            btnHint.ForeColor = Color.White;
-            btnHint.FlatStyle = FlatStyle.Flat;
-            btnHint.FlatAppearance.BorderSize = 0;
-
-            btnNext.Location = new Point(580, 480);
-            btnNext.Size = new Size(150, 40);
-            btnNext.BackColor = Color.FromArgb(37, 99, 235);
-            btnNext.ForeColor = Color.White;
-            btnNext.FlatStyle = FlatStyle.Flat;
-            btnNext.FlatAppearance.BorderSize = 0;
         }
 
         private BugQuestion[] CreateLevel1Questions()

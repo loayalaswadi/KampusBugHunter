@@ -18,7 +18,6 @@ namespace KampusBugHunter.Forms
         public ScoresForm(int userId, string username)
         {
             InitializeComponent();
-            SetupLayoutAndTheme();
 
             currentUserId = userId;
             currentUsername = username;
@@ -27,61 +26,6 @@ namespace KampusBugHunter.Forms
 
             ConfigureChart();
             LoadScoresAndStatistics();
-        }
-        private void SetupLayoutAndTheme()
-        {
-            this.Text = "BUG HUNTER - Player Scores & Statistics";
-            this.ClientSize = new Size(860, 500);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            this.BackColor = Color.FromArgb(241, 245, 249);
-            this.Font = new Font("Segoe UI", 10F);
-
-            chartScores.Location = new Point(20, 20);
-            chartScores.Size = new Size(390, 395);
-            chartScores.BackColor = Color.White;
-
-            lblBestScore.Location = new Point(430, 25);
-            lblBestScore.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblBestScore.ForeColor = Color.FromArgb(21, 128, 61);
-            lblBestScore.AutoSize = true;
-
-            lblGamesPlayed.Location = new Point(430, 55);
-            lblGamesPlayed.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblGamesPlayed.ForeColor = Color.FromArgb(15, 23, 42);
-            lblGamesPlayed.AutoSize = true;
-
-            lblAverageScore.Location = new Point(430, 85);
-            lblAverageScore.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblAverageScore.ForeColor = Color.FromArgb(37, 99, 235);
-            lblAverageScore.AutoSize = true;
-
-            dgvScores.Location = new Point(430, 125);
-            dgvScores.Size = new Size(410, 290);
-            dgvScores.BackgroundColor = Color.White;
-            dgvScores.BorderStyle = BorderStyle.FixedSingle;
-
-            btnRefresh.Location = new Point(430, 435);
-            btnRefresh.Size = new Size(125, 38);
-            btnRefresh.BackColor = Color.FromArgb(226, 232, 240);
-            btnRefresh.ForeColor = Color.FromArgb(15, 23, 42);
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.FlatAppearance.BorderSize = 0;
-
-            btnExport.Location = new Point(572, 435);
-            btnExport.Size = new Size(125, 38);
-            btnExport.BackColor = Color.FromArgb(37, 99, 235);
-            btnExport.ForeColor = Color.White;
-            btnExport.FlatStyle = FlatStyle.Flat;
-            btnExport.FlatAppearance.BorderSize = 0;
-
-            btnBack.Location = new Point(715, 435);
-            btnBack.Size = new Size(125, 38);
-            btnBack.BackColor = Color.FromArgb(185, 28, 28);
-            btnBack.ForeColor = Color.White;
-            btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.FlatAppearance.BorderSize = 0;
         }
 
         private void ConfigureChart()
@@ -109,6 +53,7 @@ namespace KampusBugHunter.Forms
             try
             {
                 currentScoresTable = dbHelper.GetUserScores(currentUserId);
+                dgvScores.AutoGenerateColumns = false;
                 dgvScores.DataSource = currentScoresTable;
                 dgvScores.ReadOnly = true;
                 dgvScores.AllowUserToAddRows = false;
